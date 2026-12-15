@@ -61,7 +61,7 @@ def test_parse_measure_1_temp():
 
 
 
-def test_filter_by_temperature_regular_values(measurements,lower,upper):
+def test_filter_by_temperature_regular_values(measurements):
     measurements = [
         ("Köln", 600, 10.0),
         ("Düsseldorf", 720, 18.5),
