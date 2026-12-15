@@ -89,7 +89,10 @@ def test_average_temperature_case_sensetive():
     with pytest.raises(ValueError):
         parse_measurement("köln, 600, 10.0")
 
-        
+
+def test_average_temperature_case_sensetive():
+    with pytest.raises(ValueError):
+        parse_measurement(" ")
 
 
 
