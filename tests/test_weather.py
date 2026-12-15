@@ -24,11 +24,11 @@ def parse_time(zahl, erwartet):
 
 def test_parse_time_too_much_hour():
     with pytest.raises(ValueError):
-        assert parse_time("25:00")
+        parse_time("25:00")
 
 def test_parse_time_too_much_minute():
     with pytest.raises(ValueError):
-        assert parse_time("00:60")
+        parse_time("00:60")
 
 
 
@@ -39,22 +39,22 @@ def test_parse_measurement_regular_line():
 
 def test_parse_measure_1_int():
     with pytest.raises(ValueError):
-        assert parse_measurement("Köln", 861, 217)
+        parse_measurement("Köln", 861, 217)
 
 
 def test_parse_measure_1_float():
     with pytest.raises(ValueError):
-        assert parse_measurement("Köln", 861.00, 21.7)
+        parse_measurement("Köln", 861.00, 21.7)
 
 
 def test_parse_measure_1_leer():
     with pytest.raises(ValueError):
-        assert parse_measurement("",861,21.7)
+        parse_measurement("",861,21.7)
 
 
 def test_parse_measure_1_temp():
     with pytest.raises(ValueError):
-        assert parse_measurement("Köln", 861, 217)
+        parse_measurement("Köln", 861, 217)
 
 
 
@@ -66,16 +66,6 @@ def test_filter_by_temperature_regular_values(measurements,lower,upper):
         ("Köln", 600, 10.0),
         ("Düsseldorf", 720, 18.5),
         ("Bonn", 900, 25.0),
-    ]
-
-def test_filter_by_temperature(measurements, lower, upper):
-    with pytest.raises(ValueError):
-            
-
-
-
-    assert filter_by_temperature(measurements, 15.0, 20.0) == [
-        ("Düsseldorf", 720, 18.5)
     ]
 
 
