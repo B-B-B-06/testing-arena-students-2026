@@ -61,12 +61,23 @@ def test_parse_measure_1_temp():
 
 
 
-def test_filter_by_temperature_regular_values(measurements):
+# def test_filter_by_temperature_regular_values(measurements):
+#     measurements = [
+#         ("Köln", 600, 10.0),
+#         ("Düsseldorf", 720, 18.5),
+#         ("Bonn", 900, 25.0),
+#     ]
+
+def test_filter_by_temperature_andere_reihenfolge():
     measurements = [
-        ("Köln", 600, 10.0),
-        ("Düsseldorf", 720, 18.5),
-        ("Bonn", 900, 25.0),
-    ]
+            ("Düsseldorf", 720, 18.5),
+            ("Köln", 600, 10.0),
+            ("Bonn", 900, 25.0),
+        ]
+    with pytest.raises(ValueError):
+        parse_
+    
+    
 
 
 def test_average_temperature_regular_values():
