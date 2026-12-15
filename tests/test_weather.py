@@ -81,6 +81,18 @@ def test_average_temperature_regular_values():
 
     assert average_temperature(measurements, "Köln") == 15.0
 
+def test_average_temperature_exakt_city():
+    with pytest.raises(ValueError):
+        parse_measurement("koeln, 600, 10.0")
+
+def test_average_temperature_case_sensetive():
+    with pytest.raises(ValueError):
+        parse_measurement("köln, 600, 10.0")
+
+        
+
+
+
 
 def test_hottest_measurement_with_unique_maximum():
     measurements = [
