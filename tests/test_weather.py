@@ -59,17 +59,20 @@ def test_parse_measure_1_temp():
 
 
 
-#
-
-#
 
 
-def test_filter_by_temperature_regular_values():
+def test_filter_by_temperature_regular_values(measurements,lower,upper):
     measurements = [
         ("Köln", 600, 10.0),
         ("Düsseldorf", 720, 18.5),
         ("Bonn", 900, 25.0),
     ]
+
+def test_filter_by_temperature(measurements, lower, upper):
+    with pytest.raises(ValueError):
+            
+
+
 
     assert filter_by_temperature(measurements, 15.0, 20.0) == [
         ("Düsseldorf", 720, 18.5)
