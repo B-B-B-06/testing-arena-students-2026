@@ -39,22 +39,22 @@ def test_parse_measurement_regular_line():
 
 def test_parse_measure_1_int():
     with pytest.raises(ValueError):
-        parse_measurement("Köln", 861, 217)
+        parse_measurement("Köln;861;217")
 
 
 def test_parse_measure_1_float():
     with pytest.raises(ValueError):
-        parse_measurement("Köln", 861.00, 21.7)
+        parse_measurement("Köln, 861.00, 21.7")
 
 
 def test_parse_measure_1_leer():
     with pytest.raises(ValueError):
-        parse_measurement("",861,21.7)
+        parse_measurement(",861,21.7")
 
 
 def test_parse_measure_1_temp():
     with pytest.raises(ValueError):
-        parse_measurement("Köln", 861, 217)
+        parse_measurement("Köln, 861, 217")
 
 
 
