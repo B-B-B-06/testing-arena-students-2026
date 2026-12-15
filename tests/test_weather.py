@@ -19,7 +19,7 @@ def test_parse_time_regular_time():
     assert parse_time("14:21") == 861
 
 @pytest.mark.parametrize("zahl, erwartet", [("14:21", 861),("00:00", 0),("23:59",1439)])
-def parse_time(zahl, erwartet):
+def test_parse_time(zahl, erwartet):
     assert parse_time(zahl) == erwartet 
 
 def test_parse_time_too_much_hour():
